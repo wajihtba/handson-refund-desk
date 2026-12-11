@@ -20,12 +20,12 @@ export const SYSTEM_PROMPT =
 
 export function firstMessages(message: string, opts: { customerEmail?: string } = {}): Message[] {
   const messages: Message[] = []
-  messages.push({ role: "user", content: message })
 
   if (opts.customerEmail) {
     messages.push({ role: "system", content: `${SYSTEM_PROMPT}\nThe message is from ${opts.customerEmail}.` })
   } else {
     messages.push({ role: "system", content: SYSTEM_PROMPT })
   }
+  messages.push({ role: "user", content: message })
   return messages
 }
